@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      E-Modul & Kuis Matematika SMK Kelas XI - Sesuai Kisi-Kisi UAS 2026
+    </title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Font Poppins -->
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap");
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header
+      class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-md py-6 px-4"
+    >
+      <div
+        class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4"
+      >
+        <div>
+          <span
+            class="bg-indigo-500/30 text-indigo-200 text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider"
+            >SMK KELAS XI</span
+          >
+          <h1 class="text-2xl md:text-3xl font-bold mt-1">
+            E-Modul & Kuis Matematika
+          </h1>
+          <p class="text-indigo-100 text-sm mt-1">
+            Persiapan UAS Semester Genap Sesuai Kisi-Kisi 2026
+          </p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button
+            onclick="switchTab('materi')"
+            id="btn-tab-materi"
+            class="px-5 py-2.5 rounded-lg font-medium text-sm transition-all bg-white text-blue-700 shadow-sm flex items-center gap-2"
+          >
+            <i data-lucide="book-open" class="w-4 h-4"></i> Pelajari Materi
+          </button>
+          <button
+            onclick="switchTab('kuis')"
+            id="btn-tab-kuis"
+            class="px-5 py-2.5 rounded-lg font-medium text-sm transition-all bg-blue-700 text-white hover:bg-blue-800 flex items-center gap-2"
+          >
+            <i data-lucide="award" class="w-4 h-4"></i> Mulai Kuis & Leaderboard
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main
+      class="flex-grow max-w-6xl w-full mx-auto p-4 md:py-8 grid grid-cols-1 lg:grid-cols-4 gap-6"
+    >
+      <!-- Sidebar Navigation (Only for Materi Tab) -->
+      <aside
+        id="materi-sidebar"
+        class="lg:col-span-1 bg-white p-4 rounded-xl shadow-sm border border-slate-200 h-fit sticky top-4"
+      >
+        <h3
+          class="font-semibold text-slate-900 mb-3 text-xs uppercase tracking-wider text-slate-400"
+        >
+          Daftar Materi
+        </h3>
+        <nav class="space-y-1">
+          <button
+            onclick="scrollToSection('sec-sudut')"
+            class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-blue-700 bg-blue-50 flex items-center gap-2 menu-item"
+            id="menu-sec-sudut"
+          >
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span> Sudut Pusat &
+            Keliling
+          </button>
+          <button
+            onclick="scrollToSection('sec-gspl')"
+            class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 menu-item"
+            id="menu-sec-gspl"
+          >
+            <span class="w-2 h-2 rounded-full bg-transparent"></span> Garis
+            Singgung Luar (GSPL)
+          </button>
+          <button
+            onclick="scrollToSection('sec-gspd')"
+            class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 menu-item"
+            id="menu-sec-gspd"
+          >
+            <span class="w-2 h-2 rounded-full bg-transparent"></span> Garis
+            Singgung Dalam (GSPD)
+          </button>
+          <button
+            onclick="scrollToSection('sec-translasi')"
+            class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 menu-item"
+            id="menu-sec-translasi"
+          >
+            <span class="w-2 h-2 rounded-full bg-transparent"></span> Translasi
+            (Pergeseran)
+          </button>
+          <button
+            onclick="scrollToSection('sec-refleksi')"
+            class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 menu-item"
+            id="menu-sec-refleksi"
+          >
+            <span class="w-2 h-2 rounded-full bg-transparent"></span> Refleksi
+            (Pencerminan)
+          </button>
+          <button
+            onclick="scrollToSection('sec-rotasi')"
+            class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 menu-item"
+            id="menu-sec-rotasi"
+          >
+            <span class="w-2 h-2 rounded-full bg-transparent"></span> Rotasi
+            (Perputaran)
+          </button>
+          <button
+            onclick="scrollToSection('sec-dilatasi')"
+            class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 menu-item"
+            id="menu-sec-dilatasi"
+          >
+            <span class="w-2 h-2 rounded-full bg-transparent"></span> Dilatasi
+            (Perkalian Skala)
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Content Container -->
+      <div id="content-container" class="lg:col-span-3 space-y-8">
+        <!-- TAB 1: MATERI -->
+        <div id="tab-materi" class="space-y-8">
+          <!-- 1. Sudut Pusat & Keliling -->
+          <section
+            id="sec-sudut"
+            class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 scroll-mt-6"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 bg-blue-100 text-blue-600 rounded-lg">
+                <i data-lucide="circle"></i>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900">
+                1. Sudut Pusat & Sudut Keliling
+              </h2>
+            </div>
+
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+              <strong>Sudut Pusat</strong> adalah sudut yang dibentuk oleh dua
+              jari-jari yang titik sudutnya berada di pusat lingkaran.
+              <strong>Sudut Keliling</strong> adalah sudut yang dibentuk oleh
+              dua tali busur yang titik sudutnya terletak pada keliling
+              lingkaran.
+            </p>
+
+            <!-- Ilustrasi Interaktif Canvas -->
+            <div class="bg-slate-100 p-4 rounded-xl mb-6">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-semibold text-slate-500 uppercase"
+                  >Simulasi Interaktif (Geser Slider)</span
+                >
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded"
+                  >Atur Sudut Keliling</span
+                >
+              </div>
+              <div class="flex flex-col items-center">
+                <canvas
+                  id="canvas-sudut"
+                  width="300"
+                  height="300"
+                  class="bg-white rounded-lg shadow-inner"
+                ></canvas>
+                <div class="w-full max-w-xs mt-4">
+                  <input
+                    type="range"
+                    id="slider-sudut"
+                    min="15"
+                    max="85"
+                    value="45"
+                    class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                  />
+                  <div class="flex justify-between text-xs text-slate-500 mt-1">
+                    <span>Sudut Lancip</span>
+                    <span>Sudut Siku (90°)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ringkasan Rumus & Catatan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div
+                class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl"
+              >
+                <h4 class="font-semibold text-blue-900 text-sm mb-1">
+                  Rumus Utama
+                </h4>
+                <p class="text-blue-800 text-sm font-medium">
+                  Sudut Pusat = 2 × Sudut Keliling
+                </p>
+                <p class="text-slate-500 text-xs mt-1">
+                  (Jika menghadap busur lingkaran yang sama)
+                </p>
+              </div>
+              <div
+                class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl"
+              >
+                <h4 class="font-semibold text-amber-900 text-sm mb-1">
+                  Sifat Khusus
+                </h4>
+                <p class="text-amber-800 text-sm">
+                  Sudut keliling yang menghadap <strong>diameter</strong> selalu
+                  berbentuk siku-siku (90°).
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. GSPL -->
+          <section
+            id="sec-gspl"
+            class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 scroll-mt-6"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 bg-indigo-100 text-indigo-600 rounded-lg">
+                <i data-lucide="split"></i>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900">
+                2. Garis Singgung Persekutuan Luar (GSPL)
+              </h2>
+            </div>
+
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+              Garis singgung persekutuan luar adalah garis lurus yang
+              menyinggung bagian luar dari dua lingkaran sekaligus tanpa
+              menyilang di antara keduanya.
+            </p>
+
+            <div class="bg-slate-100 p-4 rounded-xl mb-6">
+              <span
+                class="text-xs font-semibold text-slate-500 uppercase block mb-2"
+                >Visualisasi GSPL</span
+              >
+              <div class="flex flex-col items-center">
+                <canvas
+                  id="canvas-gspl"
+                  width="380"
+                  height="200"
+                  class="bg-white rounded-lg shadow-inner max-w-full"
+                ></canvas>
+              </div>
+            </div>
+
+            <div
+              class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-xl"
+            >
+              <h4 class="font-semibold text-indigo-900 text-sm mb-1">
+                Rumus GSPL
+              </h4>
+              <div
+                class="text-indigo-900 font-mono font-bold bg-white/60 inline-block px-3 py-1 rounded text-sm mb-2"
+              >
+                d² = p² - (R - r)²
+              </div>
+              <ul class="text-slate-600 text-xs space-y-1">
+                <li>
+                  <strong>d</strong> = Panjang Garis Singgung Persekutuan Luar
+                </li>
+                <li><strong>p</strong> = Jarak Pusat Kedua Lingkaran</li>
+                <li><strong>R</strong> = Jari-jari Lingkaran Besar</li>
+                <li><strong>r</strong> = Jari-jari Lingkaran Kecil</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 3. GSPD -->
+          <section
+            id="sec-gspd"
+            class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 scroll-mt-6"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 bg-violet-100 text-violet-600 rounded-lg">
+                <i data-lucide="shuffle"></i>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900">
+                3. Garis Singgung Persekutuan Dalam (GSPD)
+              </h2>
+            </div>
+
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+              Berbeda dengan GSPL, Garis Singgung Persekutuan Dalam melintasi
+              dan menyilang di antara celah pembatas kedua lingkaran tersebut.
+            </p>
+
+            <div class="bg-slate-100 p-4 rounded-xl mb-6">
+              <span
+                class="text-xs font-semibold text-slate-500 uppercase block mb-2"
+                >Visualisasi GSPD</span
+              >
+              <div class="flex flex-col items-center">
+                <canvas
+                  id="canvas-gspd"
+                  width="380"
+                  height="200"
+                  class="bg-white rounded-lg shadow-inner max-w-full"
+                ></canvas>
+              </div>
+            </div>
+
+            <div
+              class="bg-violet-50 border-l-4 border-violet-500 p-4 rounded-r-xl"
+            >
+              <h4 class="font-semibold text-violet-900 text-sm mb-1">
+                Rumus GSPD
+              </h4>
+              <div
+                class="text-violet-900 font-mono font-bold bg-white/60 inline-block px-3 py-1 rounded text-sm mb-2"
+              >
+                d² = p² - (R + r)²
+              </div>
+              <ul class="text-slate-600 text-xs space-y-1">
+                <li>
+                  <strong>d</strong> = Panjang Garis Singgung Persekutuan Dalam
+                </li>
+                <li><strong>p</strong> = Jarak Pusat Kedua Lingkaran</li>
+                <li><strong>R</strong> = Jari-jari Lingkaran Besar</li>
+                <li><strong>r</strong> = Jari-jari Lingkaran Kecil</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 4. Translasi -->
+          <section
+            id="sec-translasi"
+            class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 scroll-mt-6"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 bg-emerald-100 text-emerald-600 rounded-lg">
+                <i data-lucide="move"></i>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900">
+                4. Translasi (Pergeseran)
+              </h2>
+            </div>
+
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-4">
+              Translasi menggeser semua titik pada objek geometri sejauh jarak
+              tertentu dalam arah tertentu. Keunikan dari translasi adalah
+              **tidak mengubah bentuk ataupun ukuran** dari objek aslinya.
+            </p>
+
+            <div
+              class="bg-emerald-50/50 p-4 rounded-xl mb-4 border border-emerald-100"
+            >
+              <h4 class="font-semibold text-emerald-900 text-sm mb-1">
+                Rumus Titik & Matriks Pergeseran:
+              </h4>
+              <p class="text-sm font-mono font-bold text-emerald-800">
+                A(x, y) + T(a, b) → A'(x + a, y + b)
+              </p>
+            </div>
+
+            <div class="bg-slate-100 p-4 rounded-xl">
+              <span
+                class="text-xs font-semibold text-slate-500 uppercase block mb-2"
+                >Visualisasi Simulasi Translasi</span
+              >
+              <div class="flex flex-col items-center">
+                <canvas
+                  id="canvas-translasi"
+                  width="300"
+                  height="220"
+                  class="bg-white rounded-lg shadow-inner"
+                ></canvas>
+                <div class="flex gap-4 mt-4 w-full justify-center">
+                  <div>
+                    <label
+                      class="block text-xs font-semibold text-slate-500 text-center"
+                      >Geser X (a)</label
+                    >
+                    <input
+                      type="range"
+                      id="trans-x"
+                      min="-4"
+                      max="4"
+                      value="2"
+                      class="h-2 bg-slate-200 rounded accent-emerald-600"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="block text-xs font-semibold text-slate-500 text-center"
+                      >Geser Y (b)</label
+                    >
+                    <input
+                      type="range"
+                      id="trans-y"
+                      min="-4"
+                      max="4"
+                      value="1"
+                      class="h-2 bg-slate-200 rounded accent-emerald-600"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Refleksi -->
+          <section
+            id="sec-refleksi"
+            class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 scroll-mt-6"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 bg-orange-100 text-orange-600 rounded-lg">
+                <i data-lucide="columns"></i>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900">
+                5. Refleksi (Pencerminan)
+              </h2>
+            </div>
+
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+              Pencerminan membalikkan titik melintasi sumbu cermin. Jarak titik
+              asli ke cermin selalu sama dengan jarak cermin ke titik bayangan.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <h4
+                  class="font-semibold text-slate-800 text-xs uppercase tracking-wider text-slate-500 mb-2"
+                >
+                  Terhadap Sumbu X
+                </h4>
+                <p class="font-mono text-sm font-bold text-blue-600">
+                  A(x, y) → A'(x, -y)
+                </p>
+                <p class="text-slate-500 text-xs mt-1">
+                  Nilai ordinat (y) berbalik nilai negatif/positif.
+                </p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <h4
+                  class="font-semibold text-slate-800 text-xs uppercase tracking-wider text-slate-500 mb-2"
+                >
+                  Terhadap Garis y = k
+                </h4>
+                <p class="font-mono text-sm font-bold text-blue-600">
+                  A(x, y) → A'(x, 2k - y)
+                </p>
+                <p class="text-slate-500 text-xs mt-1">
+                  Digunakan untuk cermin garis mendatar horizontal.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-slate-100 p-4 rounded-xl">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-semibold text-slate-500 uppercase"
+                  >Simulasi Cermin y = k</span
+                >
+                <div class="flex gap-2">
+                  <button
+                    onclick="setRefleksiTipe('sumbux')"
+                    id="btn-ref-x"
+                    class="text-xs px-2.5 py-1 rounded bg-orange-600 text-white font-medium"
+                  >
+                    Sumbu X
+                  </button>
+                  <button
+                    onclick="setRefleksiTipe('garisk')"
+                    id="btn-ref-k"
+                    class="text-xs px-2.5 py-1 rounded bg-slate-200 text-slate-700 font-medium"
+                  >
+                    Garis y=k
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-col items-center">
+                <canvas
+                  id="canvas-refleksi"
+                  width="300"
+                  height="220"
+                  class="bg-white rounded-lg shadow-inner"
+                ></canvas>
+                <div
+                  id="slider-refleksi-container"
+                  class="w-full max-w-xs mt-4 hidden"
+                >
+                  <label
+                    class="block text-xs font-semibold text-slate-500 text-center mb-1"
+                    >Posisi Cermin k (y = k)</label
+                  >
+                  <input
+                    type="range"
+                    id="ref-k"
+                    min="-3"
+                    max="3"
+                    value="1"
+                    step="1"
+                    class="w-full h-2 bg-slate-200 rounded accent-orange-600"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. Rotasi -->
+          <section
+            id="sec-rotasi"
+            class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 scroll-mt-6"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 bg-cyan-100 text-cyan-600 rounded-lg">
+                <i data-lucide="rotate-cw"></i>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900">
+                6. Rotasi (Perputaran)
+              </h2>
+            </div>
+
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+              Rotasi adalah memutar titik dengan acuan pusat tertentu (biasanya
+              pusat O(0,0)) sejauh sudut tertentu.
+              <strong>Aturan arah:</strong> Berlawanan arah jarum jam bernilai
+              positif (+), sedangkan searah jarum jam bernilai negatif (-).
+            </p>
+
+            <div class="bg-slate-100 p-4 rounded-xl mb-6">
+              <span
+                class="text-xs font-semibold text-slate-500 uppercase block mb-2"
+                >Simulasi Rotasi Pusat (0,0)</span
+              >
+              <div class="flex flex-col items-center">
+                <canvas
+                  id="canvas-rotasi"
+                  width="300"
+                  height="220"
+                  class="bg-white rounded-lg shadow-inner"
+                ></canvas>
+                <div class="w-full max-w-xs mt-4">
+                  <label
+                    class="block text-xs font-semibold text-slate-500 text-center mb-1"
+                    >Pilih Sudut Putaran</label
+                  >
+                  <div class="flex justify-center gap-2">
+                    <button
+                      onclick="setRotasiSudut(90)"
+                      class="btn-rot px-3 py-1 rounded text-xs bg-cyan-600 text-white font-medium"
+                      id="rot-90"
+                    >
+                      +90° (Kiri)
+                    </button>
+                    <button
+                      onclick="setRotasiSudut(-90)"
+                      class="btn-rot px-3 py-1 rounded text-xs bg-slate-200 text-slate-700 font-medium"
+                      id="rot-min-90"
+                    >
+                      -90° (Kanan)
+                    </button>
+                    <button
+                      onclick="setRotasiSudut(180)"
+                      class="btn-rot px-3 py-1 rounded text-xs bg-slate-200 text-slate-700 font-medium"
+                      id="rot-180"
+                    >
+                      180°
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. Dilatasi -->
+          <section
+            id="sec-dilatasi"
+            class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 scroll-mt-6"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 bg-rose-100 text-rose-600 rounded-lg">
+                <i data-lucide="maximize-2"></i>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900">
+                7. Dilatasi (Perkalian Skala)
+              </h2>
+            </div>
+
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+              Dilatasi memperbesar atau memperkecil ukuran objek tanpa mengubah
+              bentuknya. Perubahannya bergantung pada faktor skala ($k$).
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div
+                class="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-xl"
+              >
+                <h4 class="font-semibold text-rose-900 text-sm mb-1">
+                  Rumus Titik
+                </h4>
+                <p class="text-rose-800 text-sm font-mono font-bold">
+                  A(x, y) [O, k] → A'(kx, ky)
+                </p>
+              </div>
+              <div
+                class="bg-pink-50 border-l-4 border-pink-500 p-4 rounded-r-xl"
+              >
+                <h4 class="font-semibold text-pink-900 text-sm mb-1">
+                  Rumus Luas Bayangan
+                </h4>
+                <p class="text-pink-800 text-sm font-mono font-bold">
+                  Luas' = k² × Luas Awal
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-slate-100 p-4 rounded-xl">
+              <span
+                class="text-xs font-semibold text-slate-500 uppercase block mb-2"
+                >Simulasi Skala Dilatasi (k)</span
+              >
+              <div class="flex flex-col items-center">
+                <canvas
+                  id="canvas-dilatasi"
+                  width="300"
+                  height="220"
+                  class="bg-white rounded-lg shadow-inner"
+                ></canvas>
+                <div class="w-full max-w-xs mt-4">
+                  <input
+                    type="range"
+                    id="slider-dilatasi"
+                    min="0.5"
+                    max="2.5"
+                    value="1.5"
+                    step="0.5"
+                    class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-600"
+                  />
+                  <div class="flex justify-between text-xs text-slate-500 mt-1">
+                    <span>Skala 0.5x</span>
+                    <span>Skala 1.5x</span>
+                    <span>Skala 2.5x</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 2: KUIS & LEADERBOARD -->
+        <div id="tab-kuis" class="hidden space-y-6">
+          <!-- Main Quiz Screen -->
+          <div
+            id="quiz-main-box"
+            class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200"
+          >
+            <!-- Intro Screen -->
+            <div
+              id="quiz-intro-screen"
+              class="text-center py-8 max-w-lg mx-auto"
+            >
+              <div
+                class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <i data-lucide="help-circle" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">
+                Siap Uji Pemahaman Anda?
+              </h3>
+              <p class="text-slate-500 text-sm mb-6">
+                Kuis ini berisi <strong>10 pertanyaan acak</strong> dari total
+                pool 20 soal yang disesuaikan persis dengan kisi-kisi UAS Kelas
+                XI SMK. Soal akan selalu diacak setiap kali Anda mengulang kuis!
+              </p>
+              <button
+                onclick="startQuiz()"
+                class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-md shadow-blue-200 flex items-center gap-2 mx-auto"
+              >
+                <i data-lucide="play" class="w-5 h-5"></i> Mulai Kuis Baru
+              </button>
+            </div>
+
+            <!-- Active Quiz Container (Hidden initially) -->
+            <div id="quiz-active-container" class="hidden">
+              <!-- Progress Bar -->
+              <div class="w-full bg-slate-100 rounded-full h-2 mb-6">
+                <div
+                  id="quiz-progress"
+                  class="bg-blue-600 h-2 rounded-full transition-all"
+                  style="width: 0%"
+                ></div>
+              </div>
+
+              <div class="flex justify-between items-center mb-4">
+                <span
+                  id="quiz-number"
+                  class="text-xs font-semibold text-blue-600 uppercase tracking-widest"
+                  >Pertanyaan 1 dari 10</span
+                >
+                <span
+                  id="quiz-score-badge"
+                  class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded font-semibold"
+                  >Skor: <span id="current-score">0</span></span
+                >
+              </div>
+
+              <!-- Question Area -->
+              <div class="mb-8">
+                <h3
+                  id="quiz-question"
+                  class="text-lg font-bold text-slate-900 mb-4 leading-snug"
+                >
+                  Memuat pertanyaan...
+                </h3>
+
+                <!-- Answer Options -->
+                <div id="quiz-options" class="space-y-3">
+                  <!-- Options generated dynamically -->
+                </div>
+              </div>
+
+              <!-- Footer Quiz -->
+              <div
+                class="flex justify-between items-center border-t border-slate-100 pt-4"
+              >
+                <button
+                  id="quiz-btn-hint"
+                  class="text-sm font-medium text-amber-600 hover:text-amber-700 flex items-center gap-1"
+                >
+                  <i data-lucide="help-circle" class="w-4 h-4"></i> Petunjuk
+                </button>
+                <button
+                  id="quiz-btn-next"
+                  disabled
+                  class="px-5 py-2.5 rounded-lg font-semibold text-sm bg-slate-200 text-slate-400 cursor-not-allowed transition-all flex items-center gap-2"
+                >
+                  Lanjut <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Hint / Explanation Panel -->
+              <div
+                id="quiz-explanation-panel"
+                class="hidden mt-4 p-4 rounded-xl border transition-all"
+              >
+                <h4 id="expl-title" class="font-bold text-sm mb-1">
+                  Penjelasan
+                </h4>
+                <p
+                  id="expl-text"
+                  class="text-xs md:text-sm leading-relaxed text-slate-600"
+                ></p>
+              </div>
+            </div>
+
+            <!-- Score Result Screen -->
+            <div
+              id="quiz-result-screen"
+              class="hidden text-center py-6 max-w-md mx-auto"
+            >
+              <div
+                class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6"
+              >
+                <i data-lucide="check-circle-2" class="w-12 h-12"></i>
+              </div>
+              <h2 class="text-2xl font-bold text-slate-900 mb-2">
+                Kuis Selesai!
+              </h2>
+              <p class="text-slate-500 text-sm mb-6">
+                Hasil latihan ujian Anda untuk persiapan UAS Genap:
+              </p>
+
+              <div
+                class="bg-slate-50 p-4 rounded-xl mb-6 grid grid-cols-2 gap-4 border border-slate-100"
+              >
+                <div>
+                  <span
+                    class="text-xs text-slate-400 block uppercase font-semibold"
+                    >Skor Akhir</span
+                  >
+                  <span
+                    id="final-score"
+                    class="text-3xl font-extrabold text-blue-600"
+                    >0</span
+                  >
+                </div>
+                <div>
+                  <span
+                    class="text-xs text-slate-400 block uppercase font-semibold"
+                    >Benar / Total</span
+                  >
+                  <span
+                    id="final-ratio"
+                    class="text-3xl font-extrabold text-slate-700"
+                    >0/10</span
+                  >
+                </div>
+              </div>
+
+              <p
+                id="final-comment"
+                class="text-sm font-medium text-slate-600 mb-6"
+              ></p>
+
+              <!-- Cloud Save Form -->
+              <div
+                class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-100 text-left"
+              >
+                <h4
+                  class="font-semibold text-blue-900 text-sm mb-1 flex items-center gap-2"
+                >
+                  <i data-lucide="cloud-lightning" class="w-4 h-4"></i> Masuk
+                  Papan Peringkat Online!
+                </h4>
+                <p class="text-xs text-slate-500 mb-3">
+                  Tuliskan namamu agar teman sekelasmu bisa melihat skormu di
+                  papan peringkat.
+                </p>
+                <div class="flex gap-2">
+                  <input
+                    type="text"
+                    id="player-name-input"
+                    placeholder="Nama Anda (contoh: Andi SMK 1)"
+                    class="flex-grow px-3 py-2 border border-blue-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  />
+                  <button
+                    onclick="saveScoreToCloud()"
+                    id="btn-save-score"
+                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold transition-all flex items-center gap-1"
+                  >
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i> Simpan
+                  </button>
+                </div>
+                <p id="save-status-msg" class="text-xs mt-1.5 hidden"></p>
+              </div>
+
+              <div class="flex gap-2">
+                <button
+                  onclick="startQuiz()"
+                  class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-md shadow-blue-100 flex items-center justify-center gap-2"
+                >
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Main Lagi
+                </button>
+                <button
+                  onclick="shareApp()"
+                  class="py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2"
+                  title="Bagikan ke Teman"
+                >
+                  <i data-lucide="share-2" class="w-4 h-4"></i> Bagikan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cloud Leaderboard Section -->
+          <div
+            class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200"
+          >
+            <div
+              class="flex justify-between items-center mb-4 border-b border-slate-100 pb-3"
+            >
+              <h3
+                class="font-bold text-slate-900 text-base flex items-center gap-2"
+              >
+                <i
+                  data-lucide="trophy"
+                  class="text-amber-500 w-5 h-5 animate-bounce"
+                ></i>
+                Papan Peringkat Online (Realtime)
+              </h3>
+              <span class="text-xs text-slate-400" id="sync-status"
+                >Menghubungkan...</span
+              >
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr
+                    class="text-slate-400 uppercase text-xs tracking-wider border-b border-slate-100"
+                  >
+                    <th class="py-2 font-semibold w-12">Pos</th>
+                    <th class="py-2 font-semibold">Nama Siswa</th>
+                    <th class="py-2 font-semibold text-right">Skor</th>
+                    <th class="py-2 font-semibold text-right w-24">Tanggal</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="leaderboard-body"
+                  class="divide-y divide-slate-100 font-medium"
+                >
+                  <tr>
+                    <td
+                      colspan="4"
+                      class="py-4 text-center text-slate-400 text-xs"
+                    >
+                      Memuat peringkat dari cloud...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="bg-slate-900 text-slate-400 py-6 px-4 border-t border-slate-800 text-center text-xs"
+    >
+      <p>
+        © 2026 E-Modul Matematika SMK Kelas XI Genap. Sesuai Kisi-Kisi UAS 2026.
+      </p>
+    </footer>
+
+    <!-- Firebase SDK Imports -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+      import {
+        getAuth,
+        signInAnonymously,
+        signInWithCustomToken,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        setDoc,
+        onSnapshot,
+        collection,
+        addDoc,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+      // Firebase Configuration fallback (local state fallback built inside)
+      let db = null;
+      let auth = null;
+      let appId = "default-app-id";
+      let isFirebaseConnected = false;
+
+      const syncStatus = document.getElementById("sync-status");
+
+      // Local Fallback Storage for Leaderboard if cloud is disconnected or standalone
+      let localLeaderboard = [
+        { name: "Andi (Contoh)", score: 90, date: "08/06/2026" },
+        { name: "Siti (Contoh)", score: 80, date: "08/06/2026" },
+        { name: "Budi (Contoh)", score: 60, date: "08/06/2026" },
+      ];
+
+      async function initFirebase() {
+        try {
+          // Get globally provided parameters
+          const curAppId =
+            typeof __app_id !== "undefined" ? __app_id : "uas-mtk-xi-2026";
+          appId = curAppId;
+
+          if (typeof __firebase_config !== "undefined" && __firebase_config) {
+            const firebaseConfig = JSON.parse(__firebase_config);
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+
+            // Sign in securely
+            if (
+              typeof __initial_auth_token !== "undefined" &&
+              __initial_auth_token
+            ) {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(auth);
+            }
+
+            isFirebaseConnected = true;
+            syncStatus.innerHTML = `<span class="flex items-center gap-1 text-emerald-600"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Cloud Tersambung</span>`;
+            listenLeaderboardCloud();
+          } else {
+            throw new Error("No Firebase Config found");
+          }
+        } catch (err) {
+          console.warn(
+            "Firebase offline or fallback to memory storage used.",
+            err
+          );
+          isFirebaseConnected = false;
+          syncStatus.innerHTML = `<span class="text-amber-500"><i data-lucide="cloud-off" class="w-3.5 h-3.5 inline"></i> Offline Mode</span>`;
+          lucide.createIcons();
+          renderLeaderboard(localLeaderboard);
+        }
+      }
+
+      // Fetch Leaderboard Realtime from Firestore
+      function listenLeaderboardCloud() {
+        if (!isFirebaseConnected || !db) return;
+        // RULE 1: STRICT PATH
+        const leaderboardCollection = collection(
+          db,
+          "artifacts",
+          appId,
+          "public",
+          "data",
+          "leaderboard"
+        );
+
+        // RULE 2: Simple query only (no complex where, sorting in local memory)
+        onSnapshot(
+          leaderboardCollection,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((doc) => {
+              list.push(doc.data());
+            });
+
+            // Sort by score descending and then date in memory
+            list.sort((a, b) => b.score - a.score);
+            renderLeaderboard(list);
+          },
+          (error) => {
+            console.error("Leaderboard error callback:", error);
+            syncStatus.innerText = "Error Sinkronisasi";
+          }
+        );
+      }
+
+      // Render Leaderboard data into HTML table
+      function renderLeaderboard(data) {
+        const tbody = document.getElementById("leaderboard-body");
+        if (data.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-slate-400 text-xs">Belum ada skor yang disimpan. Jadilah yang pertama!</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = "";
+        data.forEach((player, index) => {
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-50 transition-colors";
+
+          let rankBadge = `${index + 1}`;
+          if (index === 0)
+            rankBadge = `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full">🥇 1</span>`;
+          else if (index === 1)
+            rankBadge = `<span class="bg-slate-200 text-slate-800 text-xs font-bold px-2 py-0.5 rounded-full">🥈 2</span>`;
+          else if (index === 2)
+            rankBadge = `<span class="bg-amber-500/10 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full">🥉 3</span>`;
+
+          tr.innerHTML = `
+                    <td class="py-2.5 pl-2 font-bold">${rankBadge}</td>
+                    <td class="py-2.5 text-slate-900 truncate max-w-[150px]" title="${escapeHTML(
+                      player.name
+                    )}">${escapeHTML(player.name)}</td>
+                    <td class="py-2.5 text-right font-bold text-blue-600">${
+                      player.score
+                    }</td>
+                    <td class="py-2.5 text-right text-xs text-slate-400">${
+                      player.date || "Baru"
+                    }</td>
+                `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      async function saveScoreToCloud() {
+        const input = document.getElementById("player-name-input");
+        const btn = document.getElementById("btn-save-score");
+        const msg = document.getElementById("save-status-msg");
+        const name = input.value.trim();
+
+        if (!name) {
+          msg.className = "text-xs mt-1.5 text-rose-500 font-medium";
+          msg.innerText = "Masukkan nama Anda terlebih dahulu!";
+          msg.classList.remove("hidden");
+          return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = "Menyimpan...";
+
+        const today = new Date();
+        const dateStr = today.toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        });
+
+        const newScore = {
+          name: name,
+          score: score,
+          date: dateStr,
+          timestamp: Date.now(),
+        };
+
+        if (isFirebaseConnected && db && auth) {
+          try {
+            // RULE 3: AUTH GUARD
+            if (!auth.currentUser) {
+              await signInAnonymously(auth);
+            }
+
+            const leaderboardCollection = collection(
+              db,
+              "artifacts",
+              appId,
+              "public",
+              "data",
+              "leaderboard"
+            );
+            // Add document with random ID to ensure no collisions
+            await addDoc(leaderboardCollection, newScore);
+
+            msg.className = "text-xs mt-1.5 text-emerald-600 font-medium";
+            msg.innerText = "Skor berhasil disimpan ke Cloud Leaderboard!";
+            msg.classList.remove("hidden");
+            input.disabled = true;
+          } catch (e) {
+            console.error("Gagal simpan online:", e);
+            saveLocalFallback(newScore, msg);
+          }
+        } else {
+          saveLocalFallback(newScore, msg);
+        }
+      }
+
+      function saveLocalFallback(newScore, msg) {
+        // Save to local in-memory array if offline
+        localLeaderboard.push(newScore);
+        localLeaderboard.sort((a, b) => b.score - a.score);
+        renderLeaderboard(localLeaderboard);
+
+        msg.className = "text-xs mt-1.5 text-amber-600 font-medium";
+        msg.innerText = "Tersimpan secara lokal (Mode Offline)!";
+        msg.classList.remove("hidden");
+        document.getElementById("player-name-input").disabled = true;
+        document.getElementById("btn-save-score").disabled = true;
+      }
+
+      // Helper to prevent HTML injection in leaderboard
+      function escapeHTML(str) {
+        return str.replace(
+          /[&<>'"]/g,
+          (tag) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              "'": "&#39;",
+              '"': "&quot;",
+            }[tag] || tag)
+        );
+      }
+
+      // Expose function globally to make sure buttons can reach it
+      window.saveScoreToCloud = saveScoreToCloud;
+
+      // Initialize everything
+      initFirebase();
+    </script>
+
+    <!-- Script Utama Modul Geometri dan Kuis -->
+    <script>
+      // ==========================================
+      // INISIALISASI & TAB SWITCHER
+      // ==========================================
+      window.onload = function () {
+        lucide.createIcons();
+        // Inisialisasi semua canvas pendukung gambar visualisasi
+        initCanvasSudut();
+        initCanvasGSPL();
+        initCanvasGSPD();
+        initCanvasTranslasi();
+        initCanvasRefleksi();
+        initCanvasRotasi();
+        initCanvasDilatasi();
+      };
+
+      function switchTab(tabId) {
+        const tabMateri = document.getElementById("tab-materi");
+        const tabKuis = document.getElementById("tab-kuis");
+        const btnMateri = document.getElementById("btn-tab-materi");
+        const btnKuis = document.getElementById("btn-tab-kuis");
+        const sidebar = document.getElementById("materi-sidebar");
+
+        if (tabId === "materi") {
+          tabMateri.classList.remove("hidden");
+          tabKuis.classList.add("hidden");
+          sidebar.classList.remove("hidden");
+
+          btnMateri.className =
+            "px-5 py-2.5 rounded-lg font-medium text-sm transition-all bg-white text-blue-700 shadow-sm flex items-center gap-2";
+          btnKuis.className =
+            "px-5 py-2.5 rounded-lg font-medium text-sm transition-all bg-blue-700 text-white hover:bg-blue-800 flex items-center gap-2";
+        } else {
+          tabMateri.classList.add("hidden");
+          tabKuis.classList.remove("hidden");
+          sidebar.classList.add("hidden");
+
+          btnMateri.className =
+            "px-5 py-2.5 rounded-lg font-medium text-sm transition-all bg-blue-700 text-white hover:bg-blue-800 flex items-center gap-2";
+          btnKuis.className =
+            "px-5 py-2.5 rounded-lg font-medium text-sm transition-all bg-white text-blue-700 shadow-sm flex items-center gap-2";
+        }
+      }
+
+      function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+
+        // Highlight active menu
+        document.querySelectorAll(".menu-item").forEach((btn) => {
+          btn.className =
+            "w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 menu-item";
+          btn.querySelector("span").className =
+            "w-2 h-2 rounded-full bg-transparent";
+        });
+
+        const activeBtn = document.getElementById("menu-" + id);
+        if (activeBtn) {
+          activeBtn.className =
+            "w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-blue-700 bg-blue-50 flex items-center gap-2 menu-item";
+          activeBtn.querySelector("span").className =
+            "w-2 h-2 rounded-full bg-blue-600";
+        }
+      }
+
+      // ==========================================
+      // SIMULASI CANVAS LINGKARAN & TRANSFORMASI
+      // ==========================================
+
+      // 1. Sudut Pusat dan Keliling
+      let angleVal = 45;
+      function initCanvasSudut() {
+        const canvas = document.getElementById("canvas-sudut");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const slider = document.getElementById("slider-sudut");
+
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const ox = 150,
+            oy = 150,
+            r = 100;
+
+          // Lingkaran
+          ctx.beginPath();
+          ctx.arc(ox, oy, r, 0, 2 * Math.PI);
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Pusat O
+          ctx.beginPath();
+          ctx.arc(ox, oy, 4, 0, 2 * Math.PI);
+          ctx.fillStyle = "#1e293b";
+          ctx.fill();
+          ctx.font = "12px Poppins";
+          ctx.fillText("O (Pusat)", ox + 8, oy + 4);
+
+          const thetaRad = (angleVal * Math.PI) / 180;
+
+          const ax = ox - r * Math.cos(thetaRad);
+          const ay = oy + r * Math.sin(thetaRad);
+          const bx = ox + r * Math.cos(thetaRad);
+          const by = oy + r * Math.sin(thetaRad);
+
+          const cx = ox;
+          const cy = oy - r;
+
+          // Hubungkan garis sudut keliling (ACB)
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(cx, cy);
+          ctx.lineTo(bx, by);
+          ctx.strokeStyle = "#10b981";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          // Hubungkan garis sudut pusat (AOB)
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(ox, oy);
+          ctx.lineTo(bx, by);
+          ctx.strokeStyle = "#ef4444";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          // Titik A, B, C
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(ax, ay, 4, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(bx, by, 4, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4, 0, 2 * Math.PI);
+          ctx.fill();
+
+          ctx.fillText("A", ax - 15, ay + 5);
+          ctx.fillText("B", bx + 10, by + 5);
+          ctx.fillText("C (Keliling)", cx - 25, cy - 8);
+
+          ctx.fillStyle = "#10b981";
+          ctx.fillText(`Sudut Keliling = ${angleVal}°`, 20, 40);
+          ctx.fillStyle = "#ef4444";
+          ctx.fillText(`Sudut Pusat = ${angleVal * 2}°`, 20, 60);
+        }
+
+        slider.addEventListener("input", (e) => {
+          angleVal = parseInt(e.target.value);
+          draw();
+        });
+
+        draw();
+      }
+
+      // 2. GSPL (Garis Singgung Persekutuan Luar)
+      function initCanvasGSPL() {
+        const canvas = document.getElementById("canvas-gspl");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const ox = 90,
+          oy = 110,
+          rLarge = 65;
+        const px = 280,
+          py = 110,
+          rSmall = 25;
+
+        ctx.beginPath();
+        ctx.arc(ox, oy, rLarge, 0, 2 * Math.PI);
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#f1f5f9";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(px, py, rSmall, 0, 2 * Math.PI);
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(px, py);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const gsplY = oy - rLarge;
+        const gsplY2 = py - rSmall;
+        ctx.beginPath();
+        ctx.moveTo(ox, gsplY);
+        ctx.lineTo(px, gsplY2);
+        ctx.strokeStyle = "#fb923c";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(ox, gsplY);
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, gsplY2);
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 11px Poppins";
+        ctx.fillText("GSPL (d)", (ox + px) / 2 - 20, gsplY - 8);
+        ctx.fillText("Jarak (p)", (ox + px) / 2 - 20, oy + 18);
+        ctx.fillText("R", ox - 12, oy - rLarge / 2);
+        ctx.fillText("r", px + 8, py - rSmall / 2);
+
+        ctx.beginPath();
+        ctx.arc(ox, oy, 4, 0, 2 * Math.PI);
+        ctx.fillStyle = "#000";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.fillText("O", ox - 5, oy - 8);
+        ctx.fillText("P", px - 5, py - 8);
+      }
+
+      // 3. GSPD (Garis Singgung Persekutuan Dalam)
+      function initCanvasGSPD() {
+        const canvas = document.getElementById("canvas-gspd");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const ox = 90,
+          oy = 110,
+          rLarge = 50;
+        const px = 280,
+          py = 110,
+          rSmall = 30;
+
+        ctx.beginPath();
+        ctx.arc(ox, oy, rLarge, 0, 2 * Math.PI);
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#f1f5f9";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(px, py, rSmall, 0, 2 * Math.PI);
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(px, py);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const theta = Math.acos((rLarge + rSmall) / (px - ox));
+        const ax = ox + rLarge * Math.cos(theta);
+        const ay = oy - rLarge * Math.sin(theta);
+        const bx = px - rSmall * Math.cos(theta);
+        const by = py + rSmall * Math.sin(theta);
+
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.strokeStyle = "#8b5cf6";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(ax, ay);
+        ctx.moveTo(px, py);
+        ctx.lineTo(bx, by);
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 11px Poppins";
+        ctx.fillText("GSPD (d)", (ox + px) / 2 - 35, oy - 25);
+        ctx.fillText("p", (ox + px) / 2 - 5, oy + 15);
+        ctx.fillText("R", ox - 5, oy - rLarge / 2);
+        ctx.fillText("r", px + 5, py + rSmall / 2 + 5);
+
+        ctx.beginPath();
+        ctx.arc(ox, oy, 4, 0, 2 * Math.PI);
+        ctx.fillStyle = "#000";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.fillText("O", ox - 5, oy - rLarge - 5);
+        ctx.fillText("P", px - 5, py + rSmall + 15);
+      }
+
+      // 4. Translasi
+      let transA = 2,
+        transB = 1;
+      function initCanvasTranslasi() {
+        const canvas = document.getElementById("canvas-translasi");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        const slX = document.getElementById("trans-x");
+        const slY = document.getElementById("trans-y");
+
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          const scale = 20;
+          const ox = canvas.width / 2;
+          const oy = canvas.height / 2;
+
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < canvas.width; i += scale) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i, canvas.height);
+            ctx.stroke();
+          }
+          for (let j = 0; j < canvas.height; j += scale) {
+            ctx.beginPath();
+            ctx.moveTo(0, j);
+            ctx.lineTo(canvas.width, j);
+            ctx.stroke();
+          }
+
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(ox, 0);
+          ctx.lineTo(ox, canvas.height);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, oy);
+          ctx.lineTo(canvas.width, oy);
+          ctx.stroke();
+
+          const s1 = { x: -2, y: -2 };
+          const s2 = { x: 1, y: -2 };
+          const s3 = { x: -1, y: 1 };
+
+          function toCanvas(pt) {
+            return { x: ox + pt.x * scale, y: oy - pt.y * scale };
+          }
+
+          const c1 = toCanvas(s1);
+          const c2 = toCanvas(s2);
+          const c3 = toCanvas(s3);
+
+          ctx.beginPath();
+          ctx.moveTo(c1.x, c1.y);
+          ctx.lineTo(c2.x, c2.y);
+          ctx.lineTo(c3.x, c3.y);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(59, 130, 246, 0.4)";
+          ctx.fill();
+          ctx.strokeStyle = "#3b82f6";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#3b82f6";
+          ctx.font = "10px Poppins";
+          ctx.fillText("Awal", c1.x - 10, c1.y + 15);
+
+          const b1 = { x: s1.x + transA, y: s1.y + transB };
+          const b2 = { x: s2.x + transA, y: s2.y + transB };
+          const b3 = { x: s3.x + transA, y: s3.y + transB };
+
+          const cb1 = toCanvas(b1);
+          const cb2 = toCanvas(b2);
+          const cb3 = toCanvas(b3);
+
+          ctx.beginPath();
+          ctx.moveTo(cb1.x, cb1.y);
+          ctx.lineTo(cb2.x, cb2.y);
+          ctx.lineTo(cb3.x, cb3.y);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(16, 185, 129, 0.5)";
+          ctx.fill();
+          ctx.strokeStyle = "#10b981";
+          ctx.stroke();
+          ctx.fillStyle = "#10b981";
+          ctx.fillText("Bayangan (A')", cb3.x - 10, cb3.y - 8);
+
+          ctx.beginPath();
+          ctx.moveTo(c3.x, c3.y);
+          ctx.lineTo(cb3.x, cb3.y);
+          ctx.strokeStyle = "#d97706";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([2, 2]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = "#1e293b";
+          ctx.font = "semibold 11px Poppins";
+          ctx.fillText(`T = (${transA}, ${transB})`, canvas.width - 70, 25);
+        }
+
+        slX.addEventListener("input", (e) => {
+          transA = parseInt(e.target.value);
+          draw();
+        });
+        slY.addEventListener("input", (e) => {
+          transB = parseInt(e.target.value);
+          draw();
+        });
+        draw();
+      }
+
+      // 5. Refleksi
+      let refTipe = "sumbux";
+      let refKValue = 1;
+      function initCanvasRefleksi() {
+        const canvas = document.getElementById("canvas-refleksi");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const sliderK = document.getElementById("ref-k");
+
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const scale = 22;
+          const ox = canvas.width / 2;
+          const oy = canvas.height / 2;
+
+          ctx.strokeStyle = "#f1f5f9";
+          for (let i = 0; i < canvas.width; i += scale) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i, canvas.height);
+            ctx.stroke();
+          }
+          for (let j = 0; j < canvas.height; j += scale) {
+            ctx.beginPath();
+            ctx.moveTo(0, j);
+            ctx.lineTo(canvas.width, j);
+            ctx.stroke();
+          }
+
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(ox, 0);
+          ctx.lineTo(ox, canvas.height);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, oy);
+          ctx.lineTo(canvas.width, oy);
+          ctx.stroke();
+
+          const ptA = { x: 2, y: 3 };
+          const canvA = { x: ox + ptA.x * scale, y: oy - ptA.y * scale };
+
+          ctx.beginPath();
+          ctx.arc(canvA.x, canvA.y, 5, 0, 2 * Math.PI);
+          ctx.fillStyle = "#3b82f6";
+          ctx.fill();
+          ctx.font = "10px Poppins";
+          ctx.fillText(`A (${ptA.x}, ${ptA.y})`, canvA.x + 8, canvA.y - 4);
+
+          let ptB = { x: 0, y: 0 };
+          let cerminYCanv = oy;
+
+          if (refTipe === "sumbux") {
+            ptB = { x: ptA.x, y: -ptA.y };
+            cerminYCanv = oy;
+
+            ctx.strokeStyle = "#f97316";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, oy);
+            ctx.lineTo(canvas.width, oy);
+            ctx.stroke();
+          } else {
+            ptB = { x: ptA.x, y: 2 * refKValue - ptA.y };
+            cerminYCanv = oy - refKValue * scale;
+
+            ctx.strokeStyle = "#ef4444";
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([4, 2]);
+            ctx.beginPath();
+            ctx.moveTo(0, cerminYCanv);
+            ctx.lineTo(canvas.width, cerminYCanv);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#ef4444";
+            ctx.fillText(`Cermin y = ${refKValue}`, 10, cerminYCanv - 6);
+          }
+
+          const canvB = { x: ox + ptB.x * scale, y: oy - ptB.y * scale };
+          ctx.beginPath();
+          ctx.arc(canvB.x, canvB.y, 5, 0, 2 * Math.PI);
+          ctx.fillStyle = "#10b981";
+          ctx.fill();
+          ctx.fillText(`A' (${ptB.x}, ${ptB.y})`, canvB.x + 8, canvB.y + 12);
+
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(canvA.x, canvA.y);
+          ctx.lineTo(canvB.x, canvB.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        sliderK.addEventListener("input", (e) => {
+          refKValue = parseInt(e.target.value);
+          draw();
+        });
+
+        window.setRefleksiTipe = function (tipe) {
+          refTipe = tipe;
+          const btnX = document.getElementById("btn-ref-x");
+          const btnK = document.getElementById("btn-ref-k");
+          const sliderCont = document.getElementById(
+            "slider-refleksi-container"
+          );
+
+          if (tipe === "sumbux") {
+            btnX.className =
+              "text-xs px-2.5 py-1 rounded bg-orange-600 text-white font-medium";
+            btnK.className =
+              "text-xs px-2.5 py-1 rounded bg-slate-200 text-slate-700 font-medium";
+            sliderCont.classList.add("hidden");
+          } else {
+            btnX.className =
+              "text-xs px-2.5 py-1 rounded bg-slate-200 text-slate-700 font-medium";
+            btnK.className =
+              "text-xs px-2.5 py-1 rounded bg-orange-600 text-white font-medium";
+            sliderCont.classList.remove("hidden");
+          }
+          draw();
+        };
+
+        draw();
+      }
+
+      // 6. Rotasi
+      let rotAngle = 90;
+      function initCanvasRotasi() {
+        const canvas = document.getElementById("canvas-rotasi");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const scale = 22;
+          const ox = canvas.width / 2;
+          const oy = canvas.height / 2;
+
+          ctx.strokeStyle = "#f1f5f9";
+          for (let i = 0; i < canvas.width; i += scale) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i, canvas.height);
+            ctx.stroke();
+          }
+
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.beginPath();
+          ctx.moveTo(ox, 0);
+          ctx.lineTo(ox, canvas.height);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, oy);
+          ctx.lineTo(canvas.width, oy);
+          ctx.stroke();
+
+          const ptA = { x: 3, y: 1 };
+          const canvA = { x: ox + ptA.x * scale, y: oy - ptA.y * scale };
+
+          let ptB = { x: 0, y: 0 };
+          if (rotAngle === 90) ptB = { x: -ptA.y, y: ptA.x };
+          else if (rotAngle === -90) ptB = { x: ptA.y, y: -ptA.x };
+          else if (rotAngle === 180) ptB = { x: -ptA.x, y: -ptA.y };
+
+          const canvB = { x: ox + ptB.x * scale, y: oy - ptB.y * scale };
+
+          ctx.beginPath();
+          const radius = Math.sqrt(ptA.x * ptA.x + ptA.y * ptA.y) * scale;
+          const startAngle = -Math.atan2(ptA.y, ptA.x);
+          const endAngle = -Math.atan2(ptB.y, ptB.x);
+          ctx.arc(ox, oy, radius, startAngle, endAngle, rotAngle > 0);
+          ctx.strokeStyle = "#06b6d4";
+          ctx.setLineDash([3, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.arc(canvA.x, canvA.y, 5, 0, 2 * Math.PI);
+          ctx.fillStyle = "#3b82f6";
+          ctx.fill();
+          ctx.fillText(`A (${ptA.x}, ${ptA.y})`, canvA.x + 8, canvA.y - 4);
+
+          ctx.beginPath();
+          ctx.arc(ox, oy, 4, 0, 2 * Math.PI);
+          ctx.fillStyle = "#1e293b";
+          ctx.fill();
+          ctx.fillText(`O`, ox - 12, oy + 12);
+
+          ctx.beginPath();
+          ctx.arc(canvB.x, canvB.y, 5, 0, 2 * Math.PI);
+          ctx.fillStyle = "#06b6d4";
+          ctx.fill();
+          ctx.fillText(`A' (${ptB.x}, ${ptB.y})`, canvB.x + 8, canvB.y - 4);
+        }
+
+        window.setRotasiSudut = function (sudut) {
+          rotAngle = sudut;
+          document.querySelectorAll(".btn-rot").forEach((btn) => {
+            btn.className =
+              "btn-rot px-3 py-1 rounded text-xs bg-slate-200 text-slate-700 font-medium";
+          });
+          if (sudut === 90)
+            document.getElementById("rot-90").className =
+              "btn-rot px-3 py-1 rounded text-xs bg-cyan-600 text-white font-medium";
+          if (sudut === -90)
+            document.getElementById("rot-min-90").className =
+              "btn-rot px-3 py-1 rounded text-xs bg-cyan-600 text-white font-medium";
+          if (sudut === 180)
+            document.getElementById("rot-180").className =
+              "btn-rot px-3 py-1 rounded text-xs bg-cyan-600 text-white font-medium";
+          draw();
+        };
+
+        draw();
+      }
+
+      // 7. Dilatasi
+      let dilSkala = 1.5;
+      function initCanvasDilatasi() {
+        const canvas = document.getElementById("canvas-dilatasi");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const slider = document.getElementById("slider-dilatasi");
+
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const scale = 20;
+          const ox = 50,
+            oy = 170;
+
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.beginPath();
+          ctx.moveTo(ox, 0);
+          ctx.lineTo(ox, canvas.height);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, oy);
+          ctx.lineTo(canvas.width, oy);
+          ctx.stroke();
+
+          const t1 = { x: 1, y: 1 },
+            t2 = { x: 4, y: 1 },
+            t3 = { x: 2, y: 3 };
+
+          function convert(p) {
+            return { x: ox + p.x * scale, y: oy - p.y * scale };
+          }
+
+          const ct1 = convert(t1),
+            ct2 = convert(t2),
+            ct3 = convert(t3);
+
+          ctx.beginPath();
+          ctx.moveTo(ct1.x, ct1.y);
+          ctx.lineTo(ct2.x, ct2.y);
+          ctx.lineTo(ct3.x, ct3.y);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(244, 63, 94, 0.3)";
+          ctx.fill();
+          ctx.strokeStyle = "#f43f5e";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          const bt1 = convert({ x: t1.x * dilSkala, y: t1.y * dilSkala });
+          const bt2 = convert({ x: t2.x * dilSkala, y: t2.y * dilSkala });
+          const bt3 = convert({ x: t3.x * dilSkala, y: t3.y * dilSkala });
+
+          ctx.beginPath();
+          ctx.moveTo(bt1.x, bt1.y);
+          ctx.lineTo(bt2.x, bt2.y);
+          ctx.lineTo(bt3.x, bt3.y);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(225, 29, 72, 0.5)";
+          ctx.fill();
+          ctx.strokeStyle = "#e11d48";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(bt1.x, bt1.y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(bt2.x, bt2.y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(bt3.x, bt3.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "10px Poppins";
+          ctx.fillText("O(0,0)", ox - 12, oy + 15);
+          ctx.fillText(`Asal (Luas = 3)`, ct2.x + 5, ct2.y + 12);
+          ctx.fillText(
+            `Dilatasi (Luas = ${3 * dilSkala * dilSkala})`,
+            bt3.x - 10,
+            bt3.y - 10
+          );
+        }
+
+        slider.addEventListener("input", (e) => {
+          dilSkala = parseFloat(e.target.value);
+          draw();
+        });
+
+        draw();
+      }
+
+      // ========================================================
+      // ========================================================
+      const PoolPertanyaanUAS = [
+        {
+          question:
+            "1. Diketahui sudut pusat $AOB = (3x - 10)^\\circ$ and sudut keliling $ACB = (x + 15)^\\circ$ menghadap busur yang sama. Nilai $x$ adalah...",
+          options: [
+            {
+              text: "x = 40",
+              correct: true,
+              expl: "Benar! Karena sudut pusat = 2 × sudut keliling, maka $3x - 10 = 2(x + 15) \\rightarrow 3x - 10 = 2x + 30 \\rightarrow x = 40$.",
+            },
+            {
+              text: "x = 30",
+              correct: false,
+              expl: "Salah. Masukkan kembali $x=30$ ke dalam persamaan $3x-10 = 2(x+15)$.",
+            },
+            {
+              text: "x = 25",
+              correct: false,
+              expl: "Salah. Hubungan persamaan sudut pusat adalah $2 \\times$ sudut keliling.",
+            },
+            {
+              text: "x = 50",
+              correct: false,
+              expl: "Salah. Hitung kembali pergeseran suku sejenis antara $3x$ dan $2x$.",
+            },
+          ],
+          hint: "Gunakan rumus: Sudut Pusat = 2 × Sudut Keliling.",
+        },
+        {
+          question:
+            "2. Sebuah lingkaran memiliki jari-jari $r = 10\\text{ cm}$ dan tali busur $AB = 10\\text{ cm}$. Besar sudut pusat $AOB$ yang menghadap tali busur tersebut adalah...",
+          options: [
+            {
+              text: "60°",
+              correct: true,
+              expl: "Benar! Karena jari-jari $OA = OB = 10\\text{ cm}$ dan tali busur $AB = 10\\text{ cm}$, maka segitiga $OAB$ merupakan segitiga sama sisi yang seluruh sudut dalamnya berukuran $60^\\circ$.",
+            },
+            {
+              text: "90°",
+              correct: false,
+              expl: "Salah. Siku-siku hanya tercapai jika kuadrat tali busur memenuhi aturan Pythagoras dengan jari-jari.",
+            },
+            {
+              text: "45°",
+              correct: false,
+              expl: "Salah. Segitiga yang terbentuk bukan segitiga siku-siku sama kaki.",
+            },
+            {
+              text: "120°",
+              correct: false,
+              expl: "Salah. Analisis kembali ukuran ketiga sisi segitiga $OAB$.",
+            },
+          ],
+          hint: "Hubungkan titik pusat ke ujung tali busur, perhatikan bentuk segitiga yang terjadi.",
+        },
+        {
+          question:
+            "3. Jika diketahui besar sudut keliling $ACB$ adalah $37.5^\\circ$ dan menghadap busur yang sama dengan sudut pusat $AOB$, berapakah besar sudut pusat $AOB$?",
+          options: [
+            {
+              text: "75°",
+              correct: true,
+              expl: "Benar! Sudut Pusat = $2 \\times$ Sudut Keliling = $2 \\times 37.5^\\circ = 75^\\circ$.",
+            },
+            {
+              text: "37.5°",
+              correct: false,
+              expl: "Salah. Sudut pusat tidak sama besar dengan sudut keliling.",
+            },
+            {
+              text: "18.75°",
+              correct: false,
+              expl: "Salah. Nilai ini merupakan setengahnya, padahal sudut pusat harus dua kalinya.",
+            },
+            {
+              text: "90°",
+              correct: false,
+              expl: "Salah. Hitung perkalian $2 \\times 37.5$ dengan teliti.",
+            },
+          ],
+          hint: "Sudut Pusat = 2 × Sudut Keliling.",
+        },
+        {
+          question:
+            "4. Manakah pernyataan yang BENAR mengenai unsur-unsur lingkaran di bawah ini?",
+          options: [
+            {
+              text: "Tali busur yang lebih panjang berada lebih dekat dengan pusat lingkaran daripada tali busur yang lebih pendek",
+              correct: true,
+              expl: "Benar! Semakin panjang suatu tali busur, posisinya akan semakin mendekati titik pusat lingkaran (maksimal diameter).",
+            },
+            {
+              text: "Sudut keliling selalu lebih besar dibanding sudut pusat jika menghadap busur yang sama",
+              correct: false,
+              expl: "Salah. Sudut pusatlah yang selalu lebih besar.",
+            },
+            {
+              text: "Panjang tali busur selalu bernilai sama dengan panjang diameter lingkaran",
+              correct: false,
+              expl: "Salah. Diameter adalah tali busur terpanjang, tali busur lainnya lebih pendek.",
+            },
+            {
+              text: "Apotema selalu memotong tali busur secara tidak tegak lurus",
+              correct: false,
+              expl: "Salah. Apotema selalu tegak lurus dengan tali busur.",
+            },
+          ],
+          hint: "Pikirkan tentang ukuran tali busur terpanjang (diameter) dan hubungannya dengan pusat lingkaran.",
+        },
+        {
+          question:
+            "5. Dua garis singgung lingkaran berpotongan di titik $P$ di luar lingkaran dengan pusat $O$. Jika sudut pusat yang menghadap kedua titik singgung adalah $110^\\circ$, berapakah besar sudut $APB$?",
+          options: [
+            {
+              text: "70°",
+              correct: true,
+              expl: "Benar! Garis singgung tegak lurus jari-jari ($90^\\circ$). Jumlah sudut dalam layang-layang garis singgung $OAPB$ adalah $360^\\circ$, maka $\\angle APB = 180^\\circ - 110^\\circ = 70^\\circ$.",
+            },
+            {
+              text: "110°",
+              correct: false,
+              expl: "Salah. Sudut potong di luar lingkaran saling berpelurus dengan sudut pusatnya.",
+            },
+            {
+              text: "90°",
+              correct: false,
+              expl: "Salah. Sudut di titik singgunglah yang bernilai 90°.",
+            },
+            {
+              text: "55°",
+              correct: false,
+              expl: "Salah. Sudut APB bukan setengah dari sudut pusat.",
+            },
+          ],
+          hint: "Sudut pusat ditambah sudut perpotongan luar ($APB$) selalu berjumlah $180^\\circ$.",
+        },
+        {
+          question:
+            "6. Panjang garis singgung persekutuan luar (GSPL) dua lingkaran adalah $24\\text{ cm}$ dan jarak kedua pusatnya adalah $25\\text{ cm}$. Jika jari-jari lingkaran besar $R = 15\\text{ cm}$, berapakah jari-jari lingkaran kecil $r$?",
+          options: [
+            {
+              text: "8 cm",
+              correct: true,
+              expl: "Benar! GSPL: $d^2 = p^2 - (R - r)^2 \\rightarrow 24^2 = 25^2 - (15-r)^2 \\rightarrow (15-r)^2 = 625 - 576 = 49 \\rightarrow 15 - r = 7 \\rightarrow r = 8\\text{ cm}$.",
+            },
+            {
+              text: "7 cm",
+              correct: false,
+              expl: "Salah. Selisih jari-jarinya ($R-r$) yang bernilai 7 cm, bukan nilai $r$ itu sendiri.",
+            },
+            {
+              text: "9 cm",
+              correct: false,
+              expl: "Salah. Masukkan kembali angka 9 ke rumus untuk memeriksa.",
+            },
+            {
+              text: "5 cm",
+              correct: false,
+              expl: "Salah. Jari-jari lingkaran kecil harus memenuhi tripel Pythagoras (7, 24, 25).",
+            },
+          ],
+          hint: "Gunakan rumus GSPL $d^2 = p^2 - (R - r)^2$. Carilah dahulu nilai selisih $(R - r)$.",
+        },
+        {
+          question:
+            "7. Dua buah lingkaran memiliki jari-jari $R = 13\\text{ cm}$ dan $r = 6\\text{ cm}$. Jika jarak kedua pusat lingkaran adalah $25\\text{ cm}$, berapakah panjang garis singgung persekutuan luar (GSPL) kedua lingkaran tersebut?",
+          options: [
+            {
+              text: "24 cm",
+              correct: true,
+              expl: "Benar! GSPL: $d^2 = p^2 - (R - r)^2 = 25^2 - (13 - 6)^2 = 625 - 49 = 576 \\rightarrow d = \\sqrt{576} = 24\\text{ cm}$.",
+            },
+            {
+              text: "20 cm",
+              correct: false,
+              expl: "Salah. Nilai kuadrat yang dicari adalah 576.",
+            },
+            {
+              text: "15 cm",
+              correct: false,
+              expl: "Salah. Periksa kembali kuadrat dari selisih kedua jari-jari.",
+            },
+            {
+              text: "23 cm",
+              correct: false,
+              expl: "Salah. Tripel Pythagoras yang tepat adalah (7, 24, 25).",
+            },
+          ],
+          hint: "Hitung terlebih dahulu selisih jari-jari $(R-r)$, lalu kuadratkan dan kurangkan dari kuadrat jarak pusat $p^2$.",
+        },
+        {
+          question:
+            "8. Dua lingkaran memiliki jari-jari $R = 6\\text{ cm}$ and $r = 2\\text{ cm}$. Jika panjang garis singgung persekutuan dalam (GSPD) kedua lingkaran adalah $15\\text{ cm}$, berapakah jarak kedua pusat lingkaran?",
+          options: [
+            {
+              text: "17 cm",
+              correct: true,
+              expl: "Benar! GSPD: $d^2 = p^2 - (R + r)^2 \\rightarrow 15^2 = p^2 - (6 + 2)^2 \\rightarrow 225 = p^2 - 64 \\rightarrow p^2 = 289 \\rightarrow p = 17\\text{ cm}$.",
+            },
+            {
+              text: "19 cm",
+              correct: false,
+              expl: "Salah. Akar dari 289 adalah 17.",
+            },
+            {
+              text: "20 cm",
+              correct: false,
+              expl: "Salah. Hitung kembali hasil penjumlahan kuadrat GSPD dan kuadrat jumlah jari-jari.",
+            },
+            {
+              text: "13 cm",
+              correct: false,
+              expl: "Salah. Masukkan kembali angka 13 ke rumus GSPD untuk mengecek.",
+            },
+          ],
+          hint: "Rumus GSPD: $d^2 = p^2 - (R + r)^2$, maka $p^2 = d^2 + (R + r)^2$.",
+        },
+        {
+          question:
+            "9. Dalam suatu lingkaran, sudut pusat $AOB$ dan sudut keliling $ACB$ menghadap busur yang sama. Jika jumlah besar kedua sudut tersebut adalah $120^\\circ$, berapakah besar sudut keliling $ACB$?",
+          options: [
+            {
+              text: "40°",
+              correct: true,
+              expl: "Benar! Karena Sudut Pusat ($2x$) + Sudut Keliling ($x$) = $120^\\circ \\rightarrow 3x = 120^\\circ \\rightarrow x = 40^\\circ$. Maka sudut kelilingnya adalah $40^\\circ$.",
+            },
+            {
+              text: "80°",
+              correct: false,
+              expl: "Salah. 80° adalah besar sudut pusatnya ($2x$).",
+            },
+            {
+              text: "60°",
+              correct: false,
+              expl: "Salah. Besar sudut pusat dan sudut keliling tidak bernilai sama besar.",
+            },
+            {
+              text: "30°",
+              correct: false,
+              expl: "Salah. Periksa kembali rasio $2:1$ antara sudut pusat dan keliling.",
+            },
+          ],
+          hint: "Rasio perbandingan besar sudut pusat dengan sudut keliling adalah $2 : 1$.",
+        },
+        {
+          question:
+            "10. Tentukan apakah pernyataan berikut BENAR atau SALAH: 'Sudut keliling yang menghadap diameter/busur setengah lingkaran besarnya selalu berupa sudut siku-siku ($90^\\circ$)'",
+          options: [
+            {
+              text: "BENAR (True)",
+              correct: true,
+              expl: "Benar! Berdasarkan teorema lingkaran, sudut keliling yang menghadap ke diameter selalu bernilai tepat $90^\\circ$ (siku-siku).",
+            },
+            {
+              text: "SALAH (False)",
+              correct: false,
+              expl: "Salah. Pernyataan tersebut adalah fakta matematis yang selalu benar.",
+            },
+          ],
+          hint: "Ingat bahwa sudut pusat yang menghadap diameter berbentuk garis lurus ($180^\\circ$).",
+        },
+        {
+          question:
+            "11. Di bawah ini, manakah pernyataan yang BENAR mengenai sifat-sifat dari transformasi translasi? (Pilihan Ganda Kompleks/Komprehensif)",
+          options: [
+            {
+              text: "Translasi mempertahankan panjang garis, besar sudut, luas, dan bentuk objek asli (kongruen), serta tidak merubah orientasi arah objek.",
+              correct: true,
+              expl: "Benar! Translasi hanya menggeser posisi koordinat tanpa mengubah orientasi, ukuran, maupun bentuk dari objek aslinya.",
+            },
+            {
+              text: "Translasi dapat mengubah ukuran objek menjadi lebih besar atau kecil tergantung skalanya.",
+              correct: false,
+              expl: "Salah. Itu merupakan sifat dari dilatasi.",
+            },
+            {
+              text: "Translasi membalikkan posisi kiri-kanan objek seperti bayangan cermin.",
+              correct: false,
+              expl: "Salah. Membalik posisi merupakan sifat refleksi.",
+            },
+            {
+              text: "Translasi merotasi koordinat objek searah atau berlawanan arah jarum jam.",
+              correct: false,
+              expl: "Salah. Itu sifat rotasi.",
+            },
+          ],
+          hint: "Pikirkan apa yang terjadi jika Anda hanya sekedar menggeser meja tanpa memutar atau mengecilkannya.",
+        },
+        {
+          question:
+            "12. Segitiga $ABC$ memiliki titik sudut $A(1,2)$, $B(4,2)$, and $C(2,5)$. Jika segitiga tersebut ditranslasikan oleh $T(3, -1)$, koordinat bayangan segitiga $A'B'C'$ adalah...",
+          options: [
+            {
+              text: "A'(4,1), B'(7,1), C'(5,4)",
+              correct: true,
+              expl: "Benar! Tambahkan setiap titik dengan $T(3, -1)$: $A'(1+3, 2-1) = A'(4,1)$, $B'(4+3, 2-1) = B'(7,1)$, dan $C'(2+3, 5-1) = C'(5,4)$.",
+            },
+            {
+              text: "A'(3,1), B'(7,2), C'(5,4)",
+              correct: false,
+              expl: "Salah. Cek kembali perhitungan absis dan ordinatnya.",
+            },
+            {
+              text: "A'(4,3), B'(7,3), C'(5,6)",
+              correct: false,
+              expl: "Salah. Perhatikan tanda negatif pada komponen translasi $-1$.",
+            },
+            {
+              text: "A'(-2,3), B'(1,3), C'(-1,6)",
+              correct: false,
+              expl: "Salah. Anda melakukan pengurangan koordinat secara keliru.",
+            },
+          ],
+          hint: "Tambahkan nilai translasi $(a,b)$ ke masing-masing titik koordinat asli.",
+        },
+        {
+          question:
+            "13. Sebuah garis memiliki persamaan $y = 2x - 3$. Jika garis tersebut ditranslasikan oleh matriks pergeseran $T(1, 2)$, berapakah persamaan garis bayangannya?",
+          options: [
+            {
+              text: "y = 2x - 3",
+              correct: true,
+              expl: "Benar! Substitusikan $x = x' - 1$ dan $y = y' - 2$ ke dalam persamaan: $y' - 2 = 2(x' - 1) - 3 \\rightarrow y' - 2 = 2x' - 2 - 3 \\rightarrow y' = 2x' - 3$.",
+            },
+            {
+              text: "y = 2x - 1",
+              correct: false,
+              expl: "Salah. Pastikan Anda menyebarkan perkalian konstanta 2 ke dalam $(x' - 1)$ secara benar.",
+            },
+            {
+              text: "y = 2x - 5",
+              correct: false,
+              expl: "Salah. Periksa kembali perpindahan konstanta dari sisi kiri ke sisi kanan.",
+            },
+            {
+              text: "y = 2x + 1",
+              correct: false,
+              expl: "Salah. Kerjakan substitusi linear secara perlahan.",
+            },
+          ],
+          hint: "Substitusi $x = x' - a$ dan $y = y' - b$ ke dalam persamaan garis awal.",
+        },
+        {
+          question:
+            "14. Koordinat titik $P(-5, 8)$ jika dicerminkan terhadap sumbu $X$ akan menghasilkan bayangan di koordinat...",
+          options: [
+            {
+              text: "(-5, -8)",
+              correct: true,
+              expl: "Benar! Refleksi terhadap sumbu X merubah koordinat $(x,y) \\rightarrow (x, -y)$, sehingga $(-5, 8) \\rightarrow (-5, -8)$.",
+            },
+            {
+              text: "(5, 8)",
+              correct: false,
+              expl: "Salah. Itu adalah hasil refleksi terhadap sumbu Y.",
+            },
+            {
+              text: "(5, -8)",
+              correct: false,
+              expl: "Salah. Itu jika dicerminkan terhadap titik pusat asal.",
+            },
+            {
+              text: "(8, -5)",
+              correct: false,
+              expl: "Salah. Posisi koordinat $x$ dan $y$ tidak perlu ditukar.",
+            },
+          ],
+          hint: "Pencerminan terhadap sumbu X hanya membalikkan tanda nilai ordinat ($y$).",
+        },
+        {
+          question:
+            "15. Titik $Q(3, -4)$ dicerminkan terhadap garis vertikal $x = 2. $ Koordinat bayangan titik $Q'$ adalah...",
+          options: [
+            {
+              text: "(1, -4)",
+              correct: true,
+              expl: "Benar! Refleksi terhadap garis $x=h$ menggunakan rumus $(2h - x, y)$. Jadi, $x' = 2(2) - 3 = 1$ dan $y' = -4$. Didapatkan $(1, -4)$.",
+            },
+            {
+              text: "(3, -4)",
+              correct: false,
+              expl: "Salah. Titik bayangan tidak boleh bernilai sama dengan titik awal.",
+            },
+            {
+              text: "(1, -2)",
+              correct: false,
+              expl: "Salah. Nilai koordinat $y$ harus tetap di angka $-4$.",
+            },
+            {
+              text: "(-1, -4)",
+              correct: false,
+              expl: "Salah. Cek kembali perhitungan nilai $2h - x$.",
+            },
+          ],
+          hint: "Gunakan rumus cermin $x = h$, yaitu $(2h - x, y)$.",
+        },
+        {
+          question:
+            "16. Titik $R(2, -1)$ dicerminkan terhadap garis mendatar $y = 3$. Koordinat bayangan titik $R'$ adalah...",
+          options: [
+            {
+              text: "(2, 7)",
+              correct: true,
+              expl: "Benar! Refleksi terhadap garis $y=k$ adalah $(x, 2k-y)$. Maka, $x' = 2$ dan $y' = 2(3) - (-1) = 6 + 1 = 7$. Didapatkan $(2, 7)$.",
+            },
+            {
+              text: "(2, 5)",
+              correct: false,
+              expl: "Salah. Perhatikan tanda negatif ganda ketika mengurangi $-1$.",
+            },
+            {
+              text: "(4, -1)",
+              correct: false,
+              expl: "Salah. Nilai koordinat $x$ tidak boleh berubah.",
+            },
+            {
+              text: "(2, 1)",
+              correct: false,
+              expl: "Salah. Kerjakan perhitungan $2(3) - (-1)$ secara hati-hati.",
+            },
+          ],
+          hint: "Gunakan rumus cermin $y = k$, yaitu $(x, 2k - y)$.",
+        },
+        {
+          question:
+            "17. Titik $K(3, 4)$ dirotasikan sejauh $90^\\circ$ berlawanan arah jarum jam dengan pusat $O(0,0)$, kemudian dicerminkan terhadap sumbu $X$. Koordinat bayangan akhirnya adalah...",
+          options: [
+            {
+              text: "(-4, -3)",
+              correct: true,
+              expl: "Benar! Langkah 1: Rotasi $90^\circ$ berlawanan arah jarum jam: $K(3,4) \\rightarrow (-4, 3)$. Langkah 2: Refleksi sumbu X: $(-4, 3) \\rightarrow (-4, -3)$.",
+            },
+            {
+              text: "(-4, 3)",
+              correct: false,
+              expl: "Salah. Ini baru hasil setelah rotasi langkah pertama saja.",
+            },
+            {
+              text: "(4, -3)",
+              correct: false,
+              expl: "Salah. Perhatikan perubahan tanda absis setelah rotasi $90^\circ$ berlawanan arah jarum jam.",
+            },
+            {
+              text: "(3, -4)",
+              correct: false,
+              expl: "Salah. Cek kembali kedua urutan pengerjaan transformasi tersebut.",
+            },
+          ],
+          hint: "Lakukan rotasi $(x,y) \\rightarrow (-y,x)$ terlebih dahulu, barulah cerminkan hasilnya terhadap sumbu X.",
+        },
+        {
+          question:
+            "18. Titik $M(1, 2)$ ditranslasikan oleh $T(2, 1)$, kemudian dirotasikan sejauh $90^\\circ$ searah jarum jam dengan pusat $O(0,0)$. Koordinat bayangan akhirnya adalah...",
+          options: [
+            {
+              text: "(3, -3)",
+              correct: true,
+              expl: "Benar! Langkah 1: Translasi $T(2,1) \\rightarrow M'(1+2, 2+1) = M'(3,3)$. Langkah 2: Rotasi $90^\circ$ searah jarum jam ($-90^\circ$): $(x,y) \\rightarrow (y, -x) \\rightarrow (3, -3)$.",
+            },
+            {
+              text: "(-3, 3)",
+              correct: false,
+              expl: "Salah. Rotasi searah jarum jam memetakan $(x,y) \\rightarrow (y, -x)$.",
+            },
+            {
+              text: "(3, 3)",
+              correct: false,
+              expl: "Salah. Ini baru hasil setelah langkah pertama translasi.",
+            },
+            {
+              text: "(-1, 2)",
+              correct: false,
+              expl: "Salah. Hitung kembali koordinat bayangan akhir dari dua tahapan tersebut.",
+            },
+          ],
+          hint: "Translasi terlebih dahulu dengan menjumlahkan koordinat, lalu lakukan rotasi searah jarum jam $(y, -x)$.",
+        },
+        {
+          question:
+            "19. Titik $A'$ adalah bayangan dari titik $A$ oleh dilatasi pusat $O(0,0)$ dengan faktor skala $k = -2$. Jika koordinat $A'(-6, 8)$, maka koordinat titik asal $A$ adalah...",
+          options: [
+            {
+              text: "(3, -4)",
+              correct: true,
+              expl: "Benar! Karena $A' = k \\cdot A$, maka untuk mencari titik asal: $A = A' / k = (\\frac{-6}{-2}, \\frac{8}{-2}) = (3, -4)$.",
+            },
+            {
+              text: "(12, -16)",
+              correct: false,
+              expl: "Salah. Anda malah mengalikan bayangan dengan skalanya.",
+            },
+            {
+              text: "(-3, 4)",
+              correct: false,
+              expl: "Salah. Perhatikan tanda pembagian bilangan negatif dengan negatif.",
+            },
+            {
+              text: "(-12, 16)",
+              correct: false,
+              expl: "Salah. Cek kembali pembagian koordinat bayangan dengan faktor skala.",
+            },
+          ],
+          hint: "Bagi koordinat bayangan dengan nilai faktor skalanya untuk mendapatkan titik koordinat awal.",
+        },
+        {
+          question:
+            "20. Sebuah segitiga $ABC$ memiliki titik-titik sudut $A(0,0)$, $B(4,0)$, and $C(0,3)$. Jika segitiga tersebut didilatasikan terhadap pusat $O(0,0)$ dengan faktor skala $k = 3$, berapakah luas segitiga bayangan tersebut?",
+          options: [
+            {
+              text: "54 satuan luas",
+              correct: true,
+              expl: "Benar! Luas awal segitiga siku-siku $ABC = \\frac{1}{2} \\times 4 \\times 3 = 6\\text{ satuan}$. Luas baru hasil dilatasi = $k^2 \\times \\text{Luas awal} = 3^2 \\times 6 = 9 \\times 6 = 54\\text{ satuan luas}$.",
+            },
+            {
+              text: "18 satuan luas",
+              correct: false,
+              expl: "Salah. Anda hanya mengalikan luas dengan $k$, padahal seharusnya dikali dengan kuadrat skala ($k^2$).",
+            },
+            {
+              text: "6 satuan luas",
+              correct: false,
+              expl: "Salah. Ini merupakan luas mula-mula sebelum didekatkan dengan proses dilatasi.",
+            },
+            {
+              text: "36 satuan luas",
+              correct: false,
+              expl: "Salah. Hitung luas awal segitiga terlebih dahulu secara cermat.",
+            },
+          ],
+          hint: "Luas Bayangan = $k^2 \\times \\text{Luas Awal}$. Carilah luas segitiga awal terlebih dahulu.",
+        },
+      ];
+
+      // ==========================================
+      // ALGORITMA PENYUSUNAN KUIS ACAK (RANDOM)
+      // ==========================================
+      let kuisData = []; // Menyimpan 10 soal acak aktif
+      let currentQuestionIdx = 0;
+      let score = 0;
+      let answerSelected = false;
+
+      function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+      }
+
+      function startQuiz() {
+        // Sembunyikan intro dan tampilkan area kuis aktif
+        document.getElementById("quiz-intro-screen").classList.add("hidden");
+        document.getElementById("quiz-result-screen").classList.add("hidden");
+        document
+          .getElementById("quiz-active-container")
+          .classList.remove("hidden");
+
+        // Reset form input leaderboard
+        const nameInput = document.getElementById("player-name-input");
+        nameInput.disabled = false;
+        nameInput.value = "";
+        const btnSave = document.getElementById("btn-save-score");
+        btnSave.disabled = false;
+        btnSave.innerHTML =
+          '<i data-lucide="send" class="w-3.5 h-3.5"></i> Simpan';
+        document.getElementById("save-status-msg").classList.add("hidden");
+
+        // 1. Ambil klon mendalam dari 20 pertanyaan pool agar data asli tidak terganggu
+        const clonedPool = JSON.parse(JSON.stringify(PoolPertanyaanUAS));
+
+        // 2. Acak seluruh daftar 20 soal
+        const shuffledPool = shuffleArray(clonedPool);
+
+        // 3. Ambil 10 soal teratas hasil acak
+        kuisData = shuffledPool.slice(0, 10);
+
+        // 4. Untuk setiap soal yang terpilih, acak urutan pilihan jawabannya agar makin bervariasi
+        kuisData.forEach((item) => {
+          item.options = shuffleArray(item.options);
+        });
+
+        // Reset variabel progress kuis
+        currentQuestionIdx = 0;
+        score = 0;
+        showQuestion();
+        lucide.createIcons();
+      }
+
+      function showQuestion() {
+        answerSelected = false;
+        const data = kuisData[currentQuestionIdx];
+
+        // Update Progress Header
+        document.getElementById("quiz-number").innerText = `Pertanyaan ${
+          currentQuestionIdx + 1
+        } dari 10`;
+        const progressPercent = ((currentQuestionIdx + 1) / 10) * 100;
+        document.getElementById(
+          "quiz-progress"
+        ).style.width = `${progressPercent}%`;
+
+        // Update Skor Badge Aktif
+        document.getElementById("current-score").innerText = score;
+
+        // Tampilkan Pertanyaan
+        document.getElementById("quiz-question").innerText = data.question;
+
+        // Generate Opsi Pilihan Jawaban
+        const optionsContainer = document.getElementById("quiz-options");
+        optionsContainer.innerHTML = "";
+
+        data.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.className =
+            "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-slate-50 transition-all font-medium text-sm md:text-base flex justify-between items-center";
+          btn.innerHTML = `<span>${opt.text}</span> <span class="badge-icon"></span>`;
+          btn.onclick = () => selectAnswer(idx);
+          optionsContainer.appendChild(btn);
+        });
+
+        // Reset tombol Lanjut dan panel penjelasan
+        const btnNext = document.getElementById("quiz-btn-next");
+        btnNext.disabled = true;
+        btnNext.className =
+          "px-5 py-2.5 rounded-lg font-semibold text-sm bg-slate-200 text-slate-400 cursor-not-allowed transition-all flex items-center gap-2";
+
+        const expPanel = document.getElementById("quiz-explanation-panel");
+        expPanel.classList.add("hidden");
+
+        // Set tombol Petunjuk (Hint)
+        document.getElementById("quiz-btn-hint").onclick = () => {
+          expPanel.classList.remove("hidden");
+          expPanel.className =
+            "mt-4 p-4 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 transition-all";
+          document.getElementById("expl-title").innerText = "Petunjuk Soal";
+          document.getElementById("expl-text").innerText = data.hint;
+        };
+      }
+
+      function selectAnswer(optIdx) {
+        if (answerSelected) return; // Mencegah klik berulang-ulang
+        answerSelected = true;
+
+        const data = kuisData[currentQuestionIdx];
+        const isCorrect = data.options[optIdx].correct;
+        const optionsContainer = document.getElementById("quiz-options");
+        const buttons = optionsContainer.getElementsByTagName("button");
+
+        if (isCorrect) {
+          score += 10;
+          buttons[optIdx].className =
+            "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 transition-all font-bold text-sm md:text-base flex justify-between items-center";
+          buttons[optIdx].querySelector(
+            ".badge-icon"
+          ).innerHTML = `<i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>`;
+        } else {
+          buttons[optIdx].className =
+            "w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 transition-all font-bold text-sm md:text-base flex justify-between items-center";
+          buttons[optIdx].querySelector(
+            ".badge-icon"
+          ).innerHTML = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i>`;
+
+          // Cari dan beri highlight hijau pada jawaban yang benar agar siswa tahu opsi mana yang tepat
+          data.options.forEach((opt, idx) => {
+            if (opt.correct) {
+              buttons[idx].className =
+                "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 transition-all font-bold text-sm md:text-base flex justify-between items-center";
+            }
+          });
+        }
+
+        // Tampilkan Panel Penjelasan Jawaban
+        const expPanel = document.getElementById("quiz-explanation-panel");
+        expPanel.classList.remove("hidden");
+        if (isCorrect) {
+          expPanel.className =
+            "mt-4 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 transition-all";
+          document.getElementById("expl-title").innerText =
+            "Luar Biasa, Jawaban Anda Benar!";
+        } else {
+          expPanel.className =
+            "mt-4 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-800 transition-all";
+          document.getElementById("expl-title").innerText =
+            "Belum Tepat, Pelajari Pembahasannya:";
+        }
+        document.getElementById("expl-text").innerText =
+          data.options[optIdx].expl;
+
+        // Aktifkan tombol Lanjut ke pertanyaan berikutnya
+        const btnNext = document.getElementById("quiz-btn-next");
+        btnNext.disabled = false;
+        btnNext.className =
+          "px-5 py-2.5 rounded-lg font-semibold text-sm bg-blue-600 text-white hover:bg-blue-700 transition-all flex items-center gap-2 shadow-sm cursor-pointer";
+
+        btnNext.onclick = () => {
+          currentQuestionIdx++;
+          if (currentQuestionIdx < 10) {
+            showQuestion();
+          } else {
+            showResults();
+          }
+        };
+
+        lucide.createIcons();
+      }
+
+      // Menampilkan Hasil Akhir Skor Kuis
+      function showResults() {
+        document
+          .getElementById("quiz-active-container")
+          .classList.add("hidden");
+        const resultScreen = document.getElementById("quiz-result-screen");
+        resultScreen.classList.remove("hidden");
+
+        document.getElementById("final-score").innerText = score;
+        document.getElementById("final-ratio").innerText = `${score / 10}/10`;
+
+        const comment = document.getElementById("final-comment");
+        if (score >= 80) {
+          comment.innerText =
+            "Luar biasa! Pemahaman teori geometri Anda sudah matang dan sangat siap menghadapi UAS.";
+          comment.className = "text-sm font-semibold text-emerald-600 mb-6";
+        } else if (score >= 60) {
+          comment.innerText =
+            "Bagus sekali! Sedikit review lagi pada materi transformasi untuk meraih nilai sempurna.";
+          comment.className = "text-sm font-semibold text-amber-600 mb-6";
+        } else {
+          comment.innerText =
+            "Ayo tingkatkan lagi belajarnya! Bacalah kembali penjelasan materi di modul di samping.";
+          comment.className = "text-sm font-semibold text-rose-600 mb-6";
+        }
+      }
+
+      // Fitur menyalin Link Pembagian Web App (Share Link)
+      function shareApp() {
+        const dummy = document.createElement("input");
+        dummy.value = window.location.href;
+        document.body.appendChild(dummy);
+        dummy.select();
+        document.execCommand("copy");
+        document.body.removeChild(dummy);
+
+        const modalInfo = document.createElement("div");
+        modalInfo.className =
+          "fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg z-50 transition-opacity duration-300";
+        modalInfo.innerText =
+          "Link aplikasi disalin! Bagikan ke WhatsApp teman sekelasmu.";
+        document.body.appendChild(modalInfo);
+
+        setTimeout(() => {
+          modalInfo.style.opacity = "0";
+          setTimeout(() => document.body.removeChild(modalInfo), 300);
+        }, 3000);
+      }
+
+      // Expose functions to global context
+      window.startQuiz = startQuiz;
+      window.shareApp = shareApp;
+    </script>
+  </body>
+</html>
